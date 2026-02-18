@@ -1,3 +1,5 @@
+.clj-kondo
+CLAUDE.md
 target/
 classes/
 checkouts/
