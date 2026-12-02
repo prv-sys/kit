@@ -4,18 +4,18 @@
                  :exec-args  {:template kit-clj}}
            :deps-new {:extra-deps {io.github.seancorfield/deps-new {:git/tag "v0.10.1" :git/sha "a90029c"}}
                       :exec-fn    org.corfield.new/create}
-           :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.11"}
-                          slipset/deps-deploy {:mvn/version "0.2.2"}
-                          weavejester/dependency {:mvn/version "1.0.0"}
+           :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}
+                          slipset/deps-deploy {:mvn/version "0.2.5"}
+                          weavejester/dependency {:mvn/version "1.0.1"}
                           rewrite-clj/rewrite-clj {:mvn/version "1.2.50"}
-                          babashka/fs {:mvn/version "0.5.27"}}
+                          babashka/fs {:mvn/version "0.5.34"}}
                    :extra-paths ["build"]
                    :ns-default build}
 
            :test {:extra-paths ["test"]
                   :extra-deps {lambdaisland/kaocha {:mvn/version "1.91.1392"}
-                               babashka/fs {:mvn/version "0.5.27"}
-                               babashka/process {:mvn/version "0.6.23"}}
+                               babashka/fs {:mvn/version "0.5.34"}
+                               babashka/process {:mvn/version "0.6.26"}}
                   :main-opts ["-m" "kaocha.runner"]
                   :exec-fn kaocha.runner/exec-fn}
 

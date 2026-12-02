@@ -1,5 +1,48 @@
 # Change Log
 
+## 2026-12-02
+
+### Dependency Updates
+
+<details>
+<summary>lib dependencies</summary>
+
+* `org.clojure/tools.logging` 1.3.0 -> 1.3.2 (kit-core, kit-generator, kit-metrics, kit-nrepl, kit-repl, kit-undertow)
+* `selmer/selmer` 1.13.1 -> 1.13.5 (kit-selmer, kit-generator, deps-template, lein-template)
+* `org.clojure/clojure` 1.12.3 -> 1.12.7 (kit-generator)
+* `babashka/fs` 0.5.27 -> 0.5.34 (kit-generator), 0.5.31 -> 0.5.34 (deps-template)
+* `babashka/process` 0.6.23 -> 0.6.26 (kit-generator)
+* `migratus/migratus` 1.6.4 -> 1.6.9 (kit-sql-migratus)
+* `org.postgresql/postgresql` 42.7.8 -> 42.7.15 (kit-postgres)
+* `ring/ring-jetty-adapter` 1.15.3 -> 1.15.6 (kit-jetty)
+* `clj-commons/iapetos` 0.1.14 -> 0.1.15 (kit-metrics)
+* `com.github.igrishaev/ring-jdk-adapter` 0.1.1 -> 0.1.5 (kit-jdk-http)
+* `io.github.kit-clj/kit-core` 1.0.9 -> 1.0.10 (kit-nrepl, kit-quartz, kit-redis, kit-sql-conman, kit-sql-hikari)
+* `io.github.kit-clj/kit-sql-conman` 1.10.5 -> 1.10.6, `io.github.kit-clj/kit-sql-migratus` 1.0.5 -> 1.0.6 (kit-sql)
+</details>
+
+<details>
+<summary>generated project</summary>
+
+* `org.clojure/clojure` 1.12.4 -> 1.12.7
+* `ring/ring-core` 1.15.5 -> 1.15.6, `ring/ring-devel` 1.15.5 -> 1.15.6
+* `ring/ring-defaults` 0.7.0 -> 0.7.1
+* `metosin/muuntaja` 0.6.11 -> 0.6.12
+* `org.clojure/tools.namespace` 1.5.0 -> 1.5.1 (`:test` alias)
+* `io.github.clojure/tools.build` 0.10.12 -> 0.10.14 (`:build` alias)
+</details>
+
+<details>
+<summary>repo tooling</summary>
+
+* `io.github.clojure/tools.build` 0.10.11 -> 0.10.14
+* `slipset/deps-deploy` 0.2.2 -> 0.2.5
+* `weavejester/dependency` 1.0.0 -> 1.0.1
+* `babashka/fs` 0.5.27 -> 0.5.34, `babashka/process` 0.6.23 -> 0.6.26
+</details>
+
+Library versions are not bumped; these builds are installed locally only.
+
 ## 2026-11-06
 
 ### Bug Fixes
