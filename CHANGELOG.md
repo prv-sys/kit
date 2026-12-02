@@ -30,6 +30,113 @@
 
 - Replace `cognitect/test-runner` with `lambdaisland/kaocha` as the test runner in the root project, libs, and the generated deps template. Add a `tests.edn` to the root project and generated projects, and drop `humane-test-output` (superseded by Kaocha's built-in diff output) from the generated project's test alias.
 
+## 2026-08-02
+
+### Bug Fixes
+
+- Running the root test suite no longer fails with network errors when offline — the `cognitect-labs/test-runner` git dep is pinned by full SHA instead of tag + short SHA, so it resolves from the local cache [PR #186](https://github.com/kit-clj/kit/pull/186). Thanks [@alirezaalavi87](https://github.com/alirezaalavi87)
+
+## 2026-07-15
+
+### Improvements
+
+- Generated projects log exceptions by default. The new `exception/wrap-log-exceptions` middleware wraps the whole handler and logs errors that escape the route-level `wrap-exception` — e.g. failures while reading the request body, such as a request exceeding the server's max body size — which previously surfaced only as an opaque 500.
+
+<details>
+<summary>version bumps</summary>
+
+* `io.github.kit-clj/deps-template` 0.1.95 -> 0.1.96
+* `io.github.kit-clj/lein-template` 0.1.95 -> 0.1.96
+</details>
+
+## 2026-06-02
+
+### Dependency Updates
+
+<details>
+<summary>lib dependencies</summary>
+
+* `luminus/ring-undertow-adapter` 1.4.5 -> 1.5.2 (kit-undertow)
+</details>
+
+<details>
+<summary>version bumps</summary>
+
+* `io.github.kit-clj/kit-undertow` 1.0.12 -> 1.0.14
+* `io.github.kit-clj/deps-template` 0.1.92 -> 0.1.94
+* `io.github.kit-clj/lein-template` 0.1.92 -> 0.1.94
+</details>
+
+## 2026-05-28
+
+### Bug Fixes
+
+- Bump `integrant/repl` 0.5.0 -> 0.5.1 in the generated project's `:dev` alias (fixes [#182](https://github.com/kit-clj/kit/issues/182)).
+
+### Dependency Updates
+
+<details>
+<summary>lib dependencies</summary>
+
+* `integrant/integrant` 1.0.0 -> 1.0.1 (kit-jdk-http)
+</details>
+
+<details>
+<summary>version bumps</summary>
+
+* `io.github.kit-clj/kit-jdk-http` 1.0.0 -> 1.0.1
+* `io.github.kit-clj/deps-template` 0.1.91 -> 0.1.92
+* `io.github.kit-clj/lein-template` 0.1.91 -> 0.1.92
+</details>
+
+## 2026-05-18
+
+### Dependency Updates
+
+<details>
+<summary>lib dependencies</summary>
+
+* `luminus/ring-undertow-adapter` 1.4.3 -> 1.4.5 (kit-undertow)
+</details>
+
+<details>
+<summary>version bumps</summary>
+
+* `io.github.kit-clj/kit-undertow` 1.0.10 -> 1.0.12
+* `io.github.kit-clj/deps-template` 0.1.90 -> 0.1.91
+* `io.github.kit-clj/lein-template` 0.1.90 -> 0.1.91
+</details>
+
+## 2026-05-08
+
+### Bug Fixes
+
+- The `--sql` flag now expands into the `conman`, `migratus`, `postgres` and `mysql` flags when rendering the deps template, so `--sql` projects get the SQL components it implies [PR #181](https://github.com/kit-clj/kit/pull/181)
+
+## 2026-04-28
+
+### Bug Fixes
+
+- Generated `handler.clj` uses `ring.util.response/content-type` instead of `ring.util.http-response/content-type` [PR #179](https://github.com/kit-clj/kit/pull/179). Thanks [@jramosg](https://github.com/jramosg)
+- ClojureScript output: generated projects ignore `resources/public/js/`. The kit-generator cljs module test fixture's `shadow-cljs.edn` now has two builds — `:app` for development, writing to `resources/public/js` so the dev server picks it up, and `:app-prod` for release, writing to `target/classes/cljsbuild/public/js` — and its `build-cljs` releases `:app-prod` and copies the output into `target/classes/public` [PR #178](https://github.com/kit-clj/kit/pull/178). Thanks [@jramosg](https://github.com/jramosg)
+
+## 2026-04-16
+
+### Improvements
+
+- kit-generator cljs module test fixture: React 17 -> 19.2.5 and Reagent 1.1.0 -> 2.0.1; `core.cljs` mounts with `reagent.dom.client/create-root` [PR #177](https://github.com/kit-clj/kit/pull/177). Thanks [@jramosg](https://github.com/jramosg)
+
+### Dependency Updates
+
+<details>
+<summary>template dependencies</summary>
+
+* `metosin/reitit` 0.10.0 -> 0.10.1
+* `ring/ring-core` 1.15.3 -> 1.15.4
+</details>
+
+[PR #176](https://github.com/kit-clj/kit/pull/176). Thanks [@jramosg](https://github.com/jramosg)
+
 ## 2026-02-18
 
 ### New Features
