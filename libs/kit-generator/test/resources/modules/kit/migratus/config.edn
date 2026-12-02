@@ -1,2 +1,6 @@
 {:default
- {:actions {:assets [["assets/migratus.clj" "test/resources/generated/src/clj/<<sanitized>>/db/migratus.clj"]]}}}
+ {:actions {:assets [["assets/migratus.clj" "test/resources/generated/src/clj/<<sanitized>>/db/migratus.clj"]]}}
+
+ :needs-db-migrations
+ {:feature-requires [:default]
+  :requires         [[:db {:feature-flag :migrations}]]}}

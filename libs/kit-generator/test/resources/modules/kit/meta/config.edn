@@ -11,4 +11,17 @@
  :with-hooks
  ;; Demonstrates that dependency hooks are run first.
  {:hooks {:post-install ["mv test/resources/generated/install.sh test/resources/generated/post-install.txt"]}
-  :requires [:hooks]}}
+  :requires [:hooks]}
+
+ ;; :requires entries can choose the feature flag of the required module.
+ :db-postgres
+ {:requires [[:db {:feature-flag :postgres}]]}
+
+ ;; :db's :migrations feature requires :migratus in turn.
+ :db-migrations
+ {:requires [[:db {:feature-flag :migrations}]]}
+
+ ;; :migratus@:needs-db-migrations asks for a different :db feature than this one.
+ :db-conflict
+ {:requires [[:db {:feature-flag :postgres}]
+             [:migratus {:feature-flag :needs-db-migrations}]]}}

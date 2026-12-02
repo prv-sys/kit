@@ -87,18 +87,51 @@
   (doseq [{:module/keys [key]} installed-modules]
     (println "WARNING: Module" key "was already installed successfully. Skipping installation.")))
 
+(defn- feature-flag-mismatches
+  "Already installed modules whose recorded feature flag differs from the one
+   this installation asks for, either explicitly or through a :requires entry.
+   Installing skips them, so their feature is not changed."
+  [ctx installed-modules opts declared]
+  (let [log (modules-log/read-modules-log (modules/root ctx))]
+    (for [{:module/keys [key]} installed-modules
+          :let [wanted    (get-in opts [key :feature-flag])
+                entry     (get log key)
+                ;; entries in the old log format do not record a feature flag
+                installed (when (map? entry) (:feature-flag entry :default))]
+          :when (and wanted installed (not= wanted installed))]
+      {:module-key  key
+       :installed   installed
+       :wanted      wanted
+       :required-by (distinct (map :required-by (get declared key)))})))
+
+(defn- report-feature-flag-mismatches
+  [mismatches]
+  (doseq [{:keys [module-key installed wanted required-by]} mismatches]
+    (println "WARNING: Module" module-key "is installed with feature flag" installed
+             "but this installation needs" wanted
+             (if (seq required-by)
+               (str "(required by " (str/join ", " required-by) ").")
+               "(requested).")
+             "It is not reinstalled.")))
+
 (defn installation-plan
   "Loads and resolves modules in preparation for installation, as
    well as determining which modules are already installed vs which
-   need to be installed."
+   need to be installed. Feature flags declared by :requires entries
+   ([module-key {:feature-flag ...}]) are applied to the required modules,
+   unless opts sets one for that module."
   [module-key kit-edn-path opts]
   (let [opts (flat-module-options opts module-key)
-        ctx (modules/load-modules (read-ctx kit-edn-path) opts)
+        {:keys [ctx opts declared]} (deps/resolve-required-options
+                                     (modules/load-modules (read-ctx kit-edn-path))
+                                     module-key
+                                     opts)
         {installed true pending false} (->> (deps/dependency-list ctx module-key opts)
                                             (group-by #(module-installed? ctx (:module/key %))))]
     {:ctx ctx
      :installed-modules installed
      :pending-modules pending
+     :feature-flag-mismatches (feature-flag-mismatches ctx installed opts declared)
      :opts opts}))
 
 (defn print-installation-plan
@@ -108,11 +141,12 @@
   ([module-key opts]
    (print-installation-plan module-key "kit.edn" opts))
   ([module-key kit-edn-path opts]
-   (let [{:keys [opts installed-modules pending-modules]} (installation-plan module-key kit-edn-path opts)]
+   (let [{:keys [opts installed-modules pending-modules feature-flag-mismatches]} (installation-plan module-key kit-edn-path opts)]
      (when (seq installed-modules)
        (println "ALREADY INSTALLED (skipped)")
        (doseq [{:module/keys [key]} installed-modules]
          (println "" key))
+       (report-feature-flag-mismatches feature-flag-mismatches)
        (println))
 
      (when (seq pending-modules)
@@ -181,9 +215,11 @@
   ([module-key kit-edn-path {:keys [accept-hooks? dry?] :as opts}]
    (if dry?
      (print-installation-plan module-key kit-edn-path opts)
-     (let [{:keys [ctx pending-modules installed-modules] plan-opts :opts} (installation-plan module-key kit-edn-path opts)
+     (let [{:keys [ctx pending-modules installed-modules feature-flag-mismatches] plan-opts :opts}
+           (installation-plan module-key kit-edn-path opts)
            accept-hooks-atom (atom accept-hooks?)]
        (report-already-installed installed-modules)
+       (report-feature-flag-mismatches feature-flag-mismatches)
        (doseq [{:module/keys [key resolved-config] :as module} pending-modules]
          (let [feature-flag (get-in plan-opts [key :feature-flag] :default)]
            (try
