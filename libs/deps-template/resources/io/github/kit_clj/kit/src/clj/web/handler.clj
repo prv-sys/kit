@@ -1,8 +1,9 @@
 (ns <<ns-name>>.web.handler
   (:require
     [<<ns-name>>.web.middleware.core :as middleware]
+    [<<ns-name>>.web.middleware.exception :as exception]
     [integrant.core :as ig]
-    [ring.util.http-response :as http-response]
+    [ring.util.response :as response]
     [reitit.ring :as ring]
     [reitit.swagger-ui :as swagger-ui]))
 
@@ -21,14 +22,18 @@
      (ring/create-default-handler
       {:not-found
        (constantly (-> {:status 404, :body "Page not found"}
-                       (http-response/content-type "text/plain")))
+                       (response/content-type "text/plain")))
        :method-not-allowed
        (constantly (-> {:status 405, :body "Not allowed"}
-                       (http-response/content-type "text/plain")))
+                       (response/content-type "text/plain")))
        :not-acceptable
        (constantly (-> {:status 406, :body "Not acceptable"}
-                       (http-response/content-type "text/plain")))}))
-    {:middleware [(middleware/wrap-base opts)]}))
+                       (response/content-type "text/plain")))}))
+    {:middleware [;; logs exceptions that escape the route-level exception
+                  ;; middleware (e.g. errors thrown while reading the request
+                  ;; body) before they reach the server; must stay outermost
+                  exception/wrap-log-exceptions
+                  (middleware/wrap-base opts)]}))
 
 (defmethod ig/init-key :router/routes
   [_ {:keys [routes]}]
