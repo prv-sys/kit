@@ -19,6 +19,13 @@
 * `com.github.igrishaev/ring-jdk-adapter` 0.1.1 -> 0.1.5 (kit-jdk-http)
 * `io.github.kit-clj/kit-core` 1.0.9 -> 1.0.10 (kit-nrepl, kit-quartz, kit-redis, kit-sql-conman, kit-sql-hikari)
 * `io.github.kit-clj/kit-sql-conman` 1.10.5 -> 1.10.6, `io.github.kit-clj/kit-sql-migratus` 1.0.5 -> 1.0.6 (kit-sql)
+* `com.taoensso/carmine` 3.4.1 -> 3.7.0, `org.clojure/core.cache` 1.1.234 -> 1.2.999 (kit-redis). Carmine now logs through Trove instead of Timbre.
+* `com.github.seancorfield/next.jdbc` 1.3.1070 -> 1.4.72 (kit-sql-hikari)
+* `cheshire/cheshire` 6.1.0 -> 6.2.1 (kit-postgres)
+* `nrepl/nrepl` 1.5.1 -> 1.8.0 (kit-nrepl, kit-generator `:cider`); nREPL now requires Clojure 1.10+
+* `com.xtdb/xtdb-core` 2.0.0 -> 2.2.1 (kit-xtdb). Existing XTDB data must be upgraded via 2.1.1.
+* `rewrite-clj/rewrite-clj` 1.2.50 -> 1.3.59, `borkdude/rewrite-edn` 0.4.9 -> 0.6.11 (kit-generator)
+* `cider/cider-nrepl` 0.58.0 -> 0.64.1, `nubank/matcher-combinators` 3.9.2 -> 3.11.0 (kit-generator aliases)
 </details>
 
 <details>
@@ -30,6 +37,10 @@
 * `metosin/muuntaja` 0.6.11 -> 0.6.12
 * `org.clojure/tools.namespace` 1.5.0 -> 1.5.1 (`:test` alias)
 * `io.github.clojure/tools.build` 0.10.12 -> 0.10.14 (`:build` alias)
+* `metosin/reitit` 0.10.1 -> 0.11.0
+* `ch.qos.logback/logback-classic` 1.5.32 -> 1.6.8
+* `com.lambdaisland/classpath` 0.6.58 -> 0.9.74 (`:dev` and `:test` aliases)
+* `nrepl/nrepl` 1.5.1 -> 1.8.0, `cider/cider-nrepl` 0.58.0 -> 0.64.1 (`:nrepl` and `:cider` aliases)
 </details>
 
 <details>
@@ -39,6 +50,9 @@
 * `slipset/deps-deploy` 0.2.2 -> 0.2.5
 * `weavejester/dependency` 1.0.0 -> 1.0.1
 * `babashka/fs` 0.5.27 -> 0.5.34, `babashka/process` 0.6.23 -> 0.6.26
+* `io.github.seancorfield/deps-new` v0.10.1 / v0.10.3 -> v0.17.0 (root `:deps-new` alias, deps-template), pinned by full SHA
+* `rewrite-clj/rewrite-clj` 1.2.50 -> 1.3.59
+* `ch.qos.logback/logback-classic` 1.5.20 -> 1.6.8, `com.lambdaisland/classpath` 0.6.58 -> 0.9.74 (`build/deps.edn` sync source)
 </details>
 
 Library versions are not bumped; these builds are installed locally only.

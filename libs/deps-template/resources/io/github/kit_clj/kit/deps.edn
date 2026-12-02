@@ -4,7 +4,7 @@
  :deps    {org.clojure/clojure             {:mvn/version "1.12.7"}
 
            ;; Routing
-           metosin/reitit                  {:mvn/version "0.10.1"}
+           metosin/reitit                  {:mvn/version "0.11.0"}
 
            ;; Ring
            metosin/ring-http-response      {:mvn/version "0.9.5"}
@@ -12,7 +12,7 @@
            ring/ring-defaults              {:mvn/version "0.7.1"}
 
            ;; Logging
-           ch.qos.logback/logback-classic  {:mvn/version "1.5.32"}
+           ch.qos.logback/logback-classic  {:mvn/version "1.6.8"}
 
            ;; Data coercion
            luminus-transit/luminus-transit {:mvn/version "0.1.6"
@@ -40,7 +40,7 @@
                    :ns-default build}
 
 
-           :dev  {:extra-deps  {com.lambdaisland/classpath      {:mvn/version "0.6.58"}
+           :dev  {:extra-deps  {com.lambdaisland/classpath      {:mvn/version "0.9.74"}
                                 criterium/criterium             {:mvn/version "0.4.6"}
                                 expound/expound                 {:mvn/version "0.9.0"}
                                 integrant/repl                  {:mvn/version "0.5.1"}
@@ -53,10 +53,10 @@
                                 com.xtdb/xtdb-http-server       {:mvn/version "1.24.5"}<%endif%>
                                 }
                   :extra-paths ["env/dev/clj" "env/dev/resources" "test/clj"]}
-           :nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.5.1"}}
+           :nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}}
                    :main-opts  ["-m" "nrepl.cmdline" "-i"]}
-           :cider {:extra-deps {nrepl/nrepl       {:mvn/version "1.5.1"}
-                                cider/cider-nrepl {:mvn/version "0.58.0"}}
+           :cider {:extra-deps {nrepl/nrepl       {:mvn/version "1.8.0"}
+                                cider/cider-nrepl {:mvn/version "0.64.1"}}
                    :main-opts  ["-m" "nrepl.cmdline" "--middleware" "[cider.nrepl/cider-middleware]" "-i"]}
 
            :test {:extra-deps  {criterium/criterium                  {:mvn/version "0.4.6"}
@@ -69,7 +69,7 @@
                                 org.clojure/tools.namespace          {:mvn/version "1.5.1"}
                                 peridot/peridot                      {:mvn/version "0.5.4"}
                                 org.clj-commons/byte-streams         {:mvn/version "0.3.4"}
-                                com.lambdaisland/classpath           {:mvn/version "0.6.58"}}
+                                com.lambdaisland/classpath           {:mvn/version "0.9.74"}}
                   :extra-paths ["env/dev/clj" "env/dev/resources" "env/test/resources" "test/clj"]
                   :main-opts   ["-m" "kaocha.runner"]
                   :exec-fn     kaocha.runner/exec-fn}

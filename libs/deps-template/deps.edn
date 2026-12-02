@@ -1,4 +1,4 @@
 {:deps {babashka/fs {:mvn/version "0.5.34"}
         selmer/selmer {:mvn/version "1.13.5"}
-        io.github.seancorfield/deps-new {:git/tag "v0.10.3" :git/sha "2c012c4"}}
+        io.github.seancorfield/deps-new {:git/tag "v0.17.0" :git/sha "657fca6c33cd3f2b434cfd9d6321d46cbfbf0fd4"}}
  :paths ["src" "resources"]}
