@@ -69,19 +69,13 @@
  :templating/selmer
  {} <% endif %><% if xtdb? %>
 
- ;; https://docs.xtdb.com/administration/configuring/
+ ;; XTDB 2.x node config: https://docs.xtdb.com/ops/config/storage.html
+ ;; An empty map starts an in-memory node; data is lost when it stops.
  :db.xtdb/node
- #profile {:dev {:xtdb.http-server/server {:port 3100}
-                 :xtdb/tx-log         {:kv-store {:xtdb/module xtdb.rocksdb/->kv-store
-                                                  :db-dir      "data/dev/tx-log"
-                                                  :sync?       true}}
-                 :xtdb/document-store {:kv-store {:xtdb/module xtdb.rocksdb/->kv-store
-                                                  :db-dir      "data/dev/doc-store"
-                                                  :sync?       true}}
-                 :xtdb/index-store    {:kv-store {:xtdb/module xtdb.rocksdb/->kv-store
-                                                  :db-dir      "data/dev/index-store"
-                                                  :sync?       true}}}
+ #profile {:dev  {:log     [:local {:path "data/dev/log"}]
+                  :storage [:local {:path "data/dev/storage"}]}
            :test {}
+           ;; in-memory until configured: point :log and :storage at durable storage
            :prod {}} <% endif %><% if hikari? %>
 
  :db.sql/hikari-connection

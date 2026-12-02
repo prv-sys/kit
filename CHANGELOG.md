@@ -2,6 +2,13 @@
 
 ## 2026-12-02
 
+### Bug Fixes
+
+- `kit-xtdb` works with XTDB 2 again. It called `xtdb.api/start-node`, which XTDB 2 moved to `xtdb.node/start-node`, so the lib did not compile. Generated `--xtdb` projects now get an XTDB 2 config (local `:log`/`:storage` under `data/dev` for `:dev`, in-memory nodes for `:test`/`:prod`) instead of the XTDB 1.x RocksDB/http-server config, drop the XTDB 1.24.5 artifacts from `:dev`, and set the JVM flags XTDB 2 needs (`--add-opens=java.base/java.nio=ALL-UNNAMED`, `-Dio.netty.tryReflectionSetAccessible=true`, and `-Dio.netty.noUnsafe=false` for JDK 25) in the `:dev` and `:test` aliases. Their `Dockerfile` uses Java 21 images (XTDB 2 is built for Java 21) and sets the flags in `JAVA_OPTS`; the README explains how to run the uberjar.
+- `kit-redis`: `has?` called Redis without the connection config and always threw. `kit-redis` now has tests, run against an embedded Redis server.
+- Libraries now declare the dependencies they `require` instead of relying on the application to provide them: `tools.logging` (kit-http-kit, kit-jdk-http, kit-jetty), `integrant` (kit-metrics), `next.jdbc` (kit-mysql, kit-postgres). `kit-quartz` adds `slf4j-api`, which Quartz needs but tools.deps drops from cronut's dependency tree.
+- The generated dev `logback.xml` uses `SizeAndTimeBasedRollingPolicy` instead of the deprecated `SizeAndTimeBasedFNATP`, which logged four deprecation warnings on every start.
+
 ### Dependency Updates
 
 <details>

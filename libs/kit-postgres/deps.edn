@@ -1,3 +1,4 @@
 {:paths   ["src"]
  :deps    {org.postgresql/postgresql {:mvn/version "42.7.15"}
-           cheshire/cheshire         {:mvn/version "6.2.1"}}}
+           cheshire/cheshire         {:mvn/version "6.2.1"}
+           com.github.seancorfield/next.jdbc {:mvn/version "1.4.72"}}}

@@ -51,7 +51,7 @@
     (or (wcar* config (carmine/get (key-for config item))) not-found))
 
   (has? [this item]
-    (= 1 (wcar* (carmine/exists (key-for config item)))))
+    (= 1 (wcar* config (carmine/exists (key-for config item)))))
 
   (hit [this item]
     (RedisCache. config))

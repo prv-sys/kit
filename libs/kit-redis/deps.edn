@@ -2,4 +2,11 @@
  :deps  {integrant/integrant {:mvn/version "1.0.1"}
          org.clojure/core.cache     {:mvn/version "1.2.999"}
          com.taoensso/carmine       {:mvn/version "3.7.0"}
-         io.github.kit-clj/kit-core {:mvn/version "1.0.10"}}}
+         io.github.kit-clj/kit-core {:mvn/version "1.0.10"}}
+ :aliases {:test
+           {:extra-paths ["test"]
+            :extra-deps  {lambdaisland/kaocha                   {:mvn/version "1.91.1392"}
+                          ;; starts a real redis-server binary in-process for the tests
+                          com.github.codemonstur/embedded-redis {:mvn/version "1.4.3"}}
+            :main-opts   ["-m" "kaocha.runner"]
+            :exec-fn     kaocha.runner/exec-fn}}}

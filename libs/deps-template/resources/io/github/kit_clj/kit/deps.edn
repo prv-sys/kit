@@ -48,10 +48,10 @@
                                 ring/ring-devel                 {:mvn/version "1.15.6"}
                                 ring/ring-mock                  {:mvn/version "0.6.2"}
                                 io.github.kit-clj/kit-generator {:mvn/version "<<versions.kit-generator>>"}
-                                org.clojure/tools.namespace     {:mvn/version "1.5.1"}<% if xtdb? %>
-                                com.xtdb/xtdb-rocksdb           {:mvn/version "1.24.5"}
-                                com.xtdb/xtdb-http-server       {:mvn/version "1.24.5"}<%endif%>
-                                }
+                                org.clojure/tools.namespace     {:mvn/version "1.5.1"}
+                                }<% if xtdb? %>
+                  ;; XTDB 2 (Apache Arrow/Netty) needs these on JDK 21+; noUnsafe=false is required from JDK 25
+                  :jvm-opts    ["--add-opens=java.base/java.nio=ALL-UNNAMED" "-Dio.netty.tryReflectionSetAccessible=true" "-Dio.netty.noUnsafe=false"]<% endif %>
                   :extra-paths ["env/dev/clj" "env/dev/resources" "test/clj"]}
            :nrepl {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}}
                    :main-opts  ["-m" "nrepl.cmdline" "-i"]}
@@ -69,7 +69,8 @@
                                 org.clojure/tools.namespace          {:mvn/version "1.5.1"}
                                 peridot/peridot                      {:mvn/version "0.5.4"}
                                 org.clj-commons/byte-streams         {:mvn/version "0.3.4"}
-                                com.lambdaisland/classpath           {:mvn/version "0.9.74"}}
+                                com.lambdaisland/classpath           {:mvn/version "0.9.74"}}<% if xtdb? %>
+                  :jvm-opts    ["--add-opens=java.base/java.nio=ALL-UNNAMED" "-Dio.netty.tryReflectionSetAccessible=true" "-Dio.netty.noUnsafe=false"]<% endif %>
                   :extra-paths ["env/dev/clj" "env/dev/resources" "env/test/resources" "test/clj"]
                   :main-opts   ["-m" "kaocha.runner"]
                   :exec-fn     kaocha.runner/exec-fn}
