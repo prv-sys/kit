@@ -19,7 +19,7 @@
   io.prometheus/simpleclient_httpserver  {:mvn/version "0.16.0"}
   io.prometheus/simpleclient_pushgateway {:mvn/version "0.16.0"}
   ;; kit-mysql
-  com.mysql/mysql-connector-j            {:mvn/version "9.5.0"}
+  com.mysql/mysql-connector-j            {:mvn/version "26.10.0"}
   ;; kit-nrepl
   nrepl/nrepl                            {:mvn/version "1.8.0"}
   ;; kit-postgres
@@ -43,7 +43,7 @@
   conman/conman                          {:mvn/version "0.9.6"}
   ;; kit-sql-hikari
   com.github.seancorfield/next.jdbc      {:mvn/version "1.4.72"}
-  hikari-cp/hikari-cp                    {:mvn/version "3.3.0"}
+  hikari-cp/hikari-cp                    {:mvn/version "4.1.0"}
   ;; kit-sql-migratus
   migratus/migratus                      {:mvn/version "1.6.9"}
   ;; kit-undertow

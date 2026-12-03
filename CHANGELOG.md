@@ -37,6 +37,8 @@
 * `com.xtdb/xtdb-core` 2.0.0 -> 2.2.1 (kit-xtdb). Existing XTDB data must be upgraded via 2.1.1.
 * `rewrite-clj/rewrite-clj` 1.2.50 -> 1.3.59, `borkdude/rewrite-edn` 0.4.9 -> 0.6.11 (kit-generator)
 * `cider/cider-nrepl` 0.58.0 -> 0.64.1, `nubank/matcher-combinators` 3.9.2 -> 3.11.0 (kit-generator aliases)
+* `hikari-cp/hikari-cp` 3.3.0 -> 4.1.0 (kit-sql-hikari): HikariCP 6.3.1 -> 7.1.0, still Java 11+; the wrapper adds `is-running?`, `is-closed?` and `:allow-pool-suspension`. `kit-sql-hikari` now has tests, run against an in-memory SQLite pool.
+* `com.mysql/mysql-connector-j` 9.5.0 -> 26.10.0 (kit-mysql). Connector/J moved to year.month version numbers; 26.x officially supports MySQL Server 8.4 and later (9.x: 8.0 and later), though 26.10.0 still works against 8.0.46. 9.6 changed batch and statement behaviour: rewritten batches reject statements that return result sets, `setMaxRows` and `setFetchSize` no longer affect each other, and `getGeneratedKeys` is empty instead of zeros when no keys were generated.
 </details>
 
 <details>
