@@ -28,7 +28,7 @@
   cheshire/cheshire                      {:mvn/version "6.2.1"}
   ;; kit-quartz
   com.troy-west/cronut                   {:mvn/version "0.2.6"}
-  org.slf4j/slf4j-api                    {:mvn/version "2.0.19"}
+  org.slf4j/slf4j-api                    {:mvn/version "2.0.20"}
   io.github.kit-clj/kit-core             {:mvn/version "1.0.10"}
   ;; kit-redis
   org.clojure/core.cache                 {:mvn/version "1.2.999"}
