@@ -3,8 +3,7 @@
     [<<ns-name>>.env :as env]
     [ring.middleware.defaults :as defaults]
     [ring.middleware.session.cookie :as cookie]
-    [ring.util.response :as response]<% if metrics? %>
-    [iapetos.collector.ring :as prometheus-ring]<% endif %>))
+    [ring.util.response :as response]))
 
 (def ^:private fingerprinted
   "A content hash in the file name, as bundlers write it: the MD5 of the
@@ -44,4 +43,7 @@
               true (defaults/wrap-defaults
                      (assoc-in site-defaults-config [:session :store] cookie-store))
               true wrap-static-cache-control
-              <% if metrics? %> (some? metrics) (prometheus-ring/wrap-metrics metrics) <% endif %>))))
+              ;; :metrics is the :metrics/prometheus registry, configured by
+              ;; kit-metrics (+metrics, or the :kit/metrics module added later).
+              ;; Resolved at runtime so this file compiles without iapetos.
+              (some? metrics) ((requiring-resolve 'iapetos.collector.ring/wrap-metrics) metrics)))))
